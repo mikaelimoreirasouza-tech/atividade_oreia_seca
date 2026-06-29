@@ -1,0 +1,155 @@
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Rosa</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f0f0f0;
+            font-family: Arial, sans-serif;
+        }
+
+        /* Estrutura Principal */
+        .calculadora {
+            background-color: #ff69b4;
+            padding: 20px;
+            border-radius: 10px;
+            width: 280px;
+            box-shadow: 0px 10px 20px rgba(0,0,0,0.2);
+        }
+
+        /* Tela (Display) */
+        .display {
+            background-color: white;
+            height: 60px;
+            border-radius: 50px; /* Formato de pílula da imagem */
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding: 0 20px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #333;
+            overflow: hidden;
+        }
+
+        /* Grade de Botões */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2px; /* Linhas finas pretas entre os botões */
+            background-color: black; /* Cor do fundo cria as bordas */
+            border: 2px solid black;
+        }
+
+        button {
+            background-color: #ff69b4;
+            border: none;
+            height: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            outline: none;
+            transition: background 0.2s;
+        }
+
+        button:active {
+            background-color: #ff85c1;
+        }
+
+        /* Estilo específico para o OFF */
+        .btn-off {
+            font-size: 1rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="calculadora">
+    <div class="display" id="display">0</div>
+    
+    <div class="grid">
+        <button onclick="limpar()">C</button>
+        <button class="btn-off" onclick="desligar()">off</button>
+        <button onclick="inverter()">+/-</button>
+        
+        <button onclick="add(1)">1</button>
+        <button onclick="add(2)">2</button>
+        <button onclick="add(3)">3</button>
+        
+        <button onclick="add(4)">4</button>
+        <button onclick="add(5)">5</button>
+        <button onclick="add(6)">6</button>
+        
+        <button onclick="add(7)">7</button>
+        <button onclick="add(8)">8</button>
+        <button onclick="add(9)">9</button>
+        
+        <button onclick="add(0)">0</button>
+        <button onclick="operacao('*')">x</button>
+        <button onclick="calcular()">=</button>
+    </div>
+</div>
+
+<script>
+    let display = document.getElementById('display');
+    let expressao = "";
+    let ligado = true;
+
+    function add(num) {
+        if(!ligado) return;
+        if (expressao === "0") expressao = "";
+        expressao += num;
+        atualizarDisplay();
+    }
+
+    function operacao(op) {
+        if(!ligado) return;
+        expressao += op;
+        atualizarDisplay();
+    }
+
+    function limpar() {
+        ligado = true;
+        expressao = "0";
+        display.style.opacity = "1";
+        atualizarDisplay();
+    }
+
+    function inverter() {
+        if(!ligado) return;
+        expressao = (eval(expressao) * -1).toString();
+        atualizarDisplay();
+    }
+
+    function calcular() {
+        if(!ligado) return;
+        try {
+            expressao = eval(expressao).toString();
+            atualizarDisplay();
+        } catch {
+            display.innerText = "Erro";
+            expressao = "";
+        }
+    }
+
+    function desligar() {
+        ligado = false;
+        expressao = "";
+        display.innerText = "";
+        display.style.opacity = "0.2";
+    }
+
+    function atualizarDisplay() {
+        // Substitui o * interno por x visualmente
+        display.innerText = expressao.replace('*', 'x') || "0";
+    }
+</script>
+
+</body>
+</html>
